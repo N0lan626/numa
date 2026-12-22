@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Calcul Mental",
+    "slug": "calcul-mental",
+    "version": "1.0.0",
+    "scheme": "calculmental",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#08090C",
+    "icon": "./assets/icon.png",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.calculmental.app"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#08090C",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 140
+        }
+      ]
+    ]
+  }
+}
