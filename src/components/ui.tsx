@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Animated,
   type LayoutChangeEvent,
+  Platform,
   Pressable,
   type PressableProps,
   ScrollView,
@@ -56,6 +57,8 @@ export function PressableScale({
   return (
     <Pressable
       {...rest}
+      // Web : sans délai nul, un tap de moins de 50 ms n'appelle jamais onPressIn (clavier numérique).
+      {...(Platform.OS === 'web' ? ({ delayPressIn: 0 } as object) : null)}
       style={outer}
       onPressIn={(e) => {
         to(scaleTo, 90);

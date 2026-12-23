@@ -1,10 +1,11 @@
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
 import { useState } from 'react';
-import { Alert, StyleSheet, Switch, Text, View } from 'react-native';
+import { StyleSheet, Switch, Text, View } from 'react-native';
 import { BackButton, Card, Chip, PressableScale, Screen } from '@/components/ui';
 import { getDb } from '@/db/client';
 import { resetStats } from '@/db/repo';
+import { confirmDestructive } from '@/lib/confirm';
 import { fx } from '@/lib/feedback';
 import { COUNT_PRESETS, TIME_PRESETS } from '@/session/config';
 import { setLastResult } from '@/session/result';
@@ -17,22 +18,16 @@ export default function SettingsScreen() {
   const set = async (patch: Parameters<typeof updateSettings>[1]) => updateSettings(await getDb(), patch);
 
   const confirmReset = () =>
-    Alert.alert(
+    confirmDestructive(
       'Réinitialiser les statistiques ?',
       'Sessions, réponses, XP, niveaux, séries, astuces et succès seront effacés. Vos réglages sont conservés. Cette action est irréversible.',
-      [
-        { text: 'Annuler', style: 'cancel' },
-        {
-          text: 'Tout effacer',
-          style: 'destructive',
-          onPress: async () => {
-            await resetStats(await getDb());
-            setLastResult(null);
-            fx.unlock();
-            setDone(true);
-          },
-        },
-      ],
+      'Tout effacer',
+      async () => {
+        await resetStats(await getDb());
+        setLastResult(null);
+        fx.unlock();
+        setDone(true);
+      },
     );
 
   return (

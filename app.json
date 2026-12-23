@@ -23,6 +23,15 @@
           "imageWidth": 140
         }
       ]
-    ]
+    ],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "NUMA",
+      "shortName": "NUMA",
+      "backgroundColor": "#08090C",
+      "themeColor": "#08090C",
+      "favicon": "./assets/icon.png"
+    }
   }
 }
