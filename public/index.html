@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>NUMA</title>
+    <meta name="theme-color" content="#08090C" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="NUMA" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <style id="expo-reset">
+      html, body { height: 100%; height: 100dvh; margin: 0; }
+      body { overflow: hidden; }
+      #root { display: flex; height: 100%; flex: 1; }
+      /* Comportement d'app : pas de rebond, de surbrillance ni de sélection au toucher */
+      html {
+        background: #08090C;
+        color-scheme: dark;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-text-size-adjust: 100%;
+      }
+      body { overscroll-behavior: none; }
+      #root { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+      /* iOS installé : 100% / dvh laissent une bande vide sous l'app avec la barre d'état translucide */
+      @media (display-mode: standalone) {
+        html, body { height: 100vh; }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>NUMA a besoin de JavaScript.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

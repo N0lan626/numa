@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import { Button, Card, IconTile, PressableScale, Screen, SectionLabel } from '@/components/ui';
 import { getDb } from '@/db/client';
 import { loadToday } from '@/db/stats';
@@ -140,7 +140,9 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 4 },
   gear: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
   streakTop: { flexDirection: 'row', alignItems: 'center', gap: 16 },
-  flameWrap: { width: 52, height: 52, alignItems: 'center', justifyContent: 'center', shadowColor: colors.lime, shadowOpacity: 0.45, shadowRadius: 18, shadowOffset: { width: 0, height: 0 } },
+  flameWrap: { width: 52, height: 52, alignItems: 'center', justifyContent: 'center', shadowColor: colors.lime, shadowOpacity: 0.45, shadowRadius: 18, shadowOffset: { width: 0, height: 0 },
+    // Web : l'ombre iOS suit la forme de l'icône, box-shadow dessinerait un carré.
+    ...(Platform.OS === 'web' ? ({ shadowOpacity: 0, filter: 'drop-shadow(0 0 18px rgba(200, 244, 90, 0.45))' } as object) : null) },
   streakNum: { color: colors.text, fontSize: 44, fontWeight: '700', letterSpacing: -1.5, lineHeight: 48, fontVariant: ['tabular-nums'] },
   divider: { height: 1, backgroundColor: colors.border, marginVertical: 14 },
   week: { flexDirection: 'row', justifyContent: 'space-between' },
