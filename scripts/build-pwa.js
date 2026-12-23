@@ -9,6 +9,18 @@ const walk = (dir) =>
     e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)],
   );
 
+// Cloudflare Pages ignore les dossiers node_modules : sans ce renommage, SQLite et les polices manquent en ligne.
+const vendorFrom = path.join(dist, 'assets', 'node_modules');
+if (fs.existsSync(vendorFrom)) {
+  fs.renameSync(vendorFrom, path.join(dist, 'assets', 'vendor'));
+  for (const file of walk(dist).filter((f) => /\.(js|html|css|json)$/.test(f))) {
+    const text = fs.readFileSync(file, 'utf8');
+    if (text.includes('assets/node_modules/')) {
+      fs.writeFileSync(file, text.replaceAll('assets/node_modules/', 'assets/vendor/'));
+    }
+  }
+}
+
 const indexPath = path.join(dist, 'index.html');
 const register = `<script>
       if ('serviceWorker' in navigator) {
